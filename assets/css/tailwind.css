@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #1e2a4a;
+  --navy-dark: #141d36;
+  --topbar-height: 56px;
+  --sidebar-width: 220px;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  body {
+    @apply font-sans text-slate-900 bg-slate-50 antialiased;
+    font-size: 14px;
+  }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-slate-300 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-slate-400; }
+}
+
+@layer components {
+  /* ---- Badges ---- */
+  .badge {
+    @apply inline-flex items-center justify-center px-2.5 py-0.5 rounded-md text-[11.5px] font-semibold;
+  }
+  .badge-high    { @apply bg-red-100 text-red-600; }
+  .badge-medium  { @apply bg-blue-100 text-blue-700; }
+  .badge-low     { @apply bg-green-100 text-green-700; }
+  .badge-open    { @apply bg-slate-100 text-slate-600 border border-slate-200; }
+  .badge-investigating { @apply bg-blue-100 text-blue-700; }
+  .badge-resolved      { @apply bg-navy text-white; }
+  .badge-approved      { @apply bg-navy text-white; }
+  .badge-conditional   { @apply bg-emerald-100 text-emerald-700; }
+  .badge-scheduled     { @apply bg-navy text-white; }
+  .badge-preparing     { @apply bg-emerald-100 text-emerald-700; }
+  .badge-external      { @apply bg-navy text-white; }
+  .badge-internal      { @apply bg-blue-50 text-blue-700 border border-blue-200; }
+  .badge-pass          { @apply bg-blue-50 text-blue-700; }
+  .badge-fail          { @apply bg-red-100 text-red-600; }
+  .badge-compliant     { @apply bg-navy text-white; }
+  .badge-non-compliant { @apply bg-red-100 text-red-600; }
+  .badge-observation   { @apply bg-emerald-100 text-emerald-700; }
+  .badge-pending       { @apply bg-navy text-white; }
+  .badge-overdue       { @apply bg-red-100 text-red-600; }
+  .badge-in-progress   { @apply bg-blue-100 text-blue-700; }
+  .badge-draft         { @apply bg-slate-100 text-slate-500 border border-slate-200; }
+  .badge-not-started   { @apply bg-slate-100 text-slate-500 border border-slate-200; }
+  .badge-under-review  { @apply bg-emerald-100 text-emerald-700; }
+  .badge-completed-nav { @apply bg-navy text-white; }
+
+  /* ---- Buttons ---- */
+  .btn-primary {
+    @apply inline-flex items-center gap-1.5 bg-navy text-white px-4 py-2 rounded-lg
+           text-[13.5px] font-semibold cursor-pointer border-0 font-sans
+           transition-colors hover:bg-navy-dark focus:outline-none focus:ring-2 focus:ring-navy/30;
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-1.5 bg-white text-slate-700 px-3.5 py-[7px] rounded-lg
+           text-[13px] font-medium cursor-pointer border border-slate-200 font-sans
+           transition-all hover:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-200;
+  }
+  .btn-danger {
+    @apply inline-flex items-center gap-1.5 bg-red-600 text-white px-4 py-2 rounded-lg
+           text-[13.5px] font-semibold cursor-pointer border-0 font-sans
+           transition-colors hover:bg-red-700;
+  }
+
+  /* ---- Cards ---- */
+  .card {
+    @apply bg-white border border-slate-200 rounded-card p-6 shadow-card;
+  }
+  .card-title {
+    @apply text-[15px] font-semibold text-slate-900 mb-4;
+  }
+
+  /* ---- Stat Cards ---- */
+  .stat-card {
+    @apply bg-white border border-slate-200 rounded-card p-5 shadow-card
+           flex items-center justify-between;
+  }
+  .stat-label  { @apply text-slate-500 text-xs font-medium mb-1.5; }
+  .stat-value  { @apply text-[28px] font-bold text-slate-900 tracking-tight leading-none; }
+  .stat-value-xl { @apply text-[34px] font-bold text-slate-900 tracking-tight leading-none; }
+
+  /* ---- Stat Icon variants ---- */
+  .stat-icon       { @apply w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0; }
+  .stat-icon-blue  { @apply bg-blue-50 text-blue-600; }
+  .stat-icon-green { @apply bg-emerald-50 text-emerald-600; }
+  .stat-icon-red   { @apply bg-red-50 text-red-600; }
+  .stat-icon-orange{ @apply bg-amber-50 text-amber-600; }
+  .stat-icon-purple{ @apply bg-violet-50 text-violet-600; }
+
+  /* ---- Tables ---- */
+  .qms-table { @apply w-full border-collapse; }
+  .qms-table thead th {
+    @apply text-left px-3.5 py-2.5 text-[11px] font-semibold text-slate-500
+           uppercase tracking-wider border-b border-slate-200;
+  }
+  .qms-table tbody tr {
+    @apply border-b border-slate-100 transition-colors hover:bg-slate-50/60;
+  }
+  .qms-table tbody tr:last-child { @apply border-b-0; }
+  .qms-table tbody td { @apply px-3.5 py-3 text-[13.5px] text-slate-800; }
+
+  /* ---- Inputs ---- */
+  .qms-input {
+    @apply w-full px-3.5 py-[9px] border border-slate-200 rounded-lg text-[13.5px]
+           font-sans text-slate-900 bg-white outline-none placeholder:text-slate-400
+           focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition-all;
+  }
+
+  /* ---- Select — bg-[url()] can't be used inside @apply, so we use plain CSS ---- */
+  .qms-select {
+    @apply px-3 pr-8 py-[9px] border border-slate-200 rounded-lg text-[13px]
+           font-sans text-slate-500 bg-white cursor-pointer outline-none appearance-none
+           bg-no-repeat focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition-all;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 10px center;
+  }
+
+  /* ---- Tabs ---- */
+  .qms-tabs {
+    @apply flex border border-slate-200 rounded-[10px] p-1 bg-slate-50 mb-6 gap-0.5;
+  }
+  .qms-tab {
+    @apply flex-1 py-2 px-4 text-center text-[13.5px] font-medium cursor-pointer
+           rounded-[7px] text-slate-500 transition-all border-0 bg-transparent font-sans;
+  }
+  .qms-tab.active {
+    @apply bg-white text-slate-900 font-semibold shadow-sm;
+  }
+
+  /* ---- Progress bars ---- */
+  .qms-progress-bar {
+    @apply h-1.5 bg-slate-200 rounded-full overflow-hidden mt-1;
+  }
+  .qms-progress-fill {
+    @apply h-full rounded-full bg-navy;
+  }
+  .qms-progress-fill-red { @apply bg-red-500; }
+
+  /* ---- Kanban ---- */
+  .kanban-board { @apply flex gap-4 overflow-x-auto pb-2; }
+  .kanban-col { @apply min-w-[290px] flex-1 rounded-xl p-4; }
+  .kanban-card {
+    @apply bg-white border border-slate-200 rounded-[10px] p-3.5 mb-3 shadow-card;
+  }
+
+  /* ---- Nav item ---- */
+  .nav-item {
+    @apply flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-500
+           text-[13.5px] font-medium cursor-pointer transition-all w-full
+           border-0 bg-transparent font-sans text-left;
+  }
+  .nav-item:hover { @apply bg-slate-100 text-slate-900; }
+  .nav-item.active { @apply bg-navy text-white; }
+
+  /* ---- Page layout ---- */
+  .page-header {
+    @apply flex items-start justify-between mb-7;
+  }
+  .page-title {
+    @apply text-[28px] font-bold text-slate-900 tracking-tight leading-none;
+  }
+  .page-subtitle {
+    @apply text-slate-500 text-[13.5px] mt-1.5;
+  }
+}

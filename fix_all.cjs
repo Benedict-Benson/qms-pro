@@ -1,0 +1,10 @@
+﻿const fs = require('fs');
+let modal = fs.readFileSync('components/ui/QmsModal.vue', 'utf8');
+modal = modal.replace('v-if=".footer"', 'v-if="$slots.footer"');
+modal = modal.replace('max-width: px;', 'max-width: ${maxWidth}px;');
+fs.writeFileSync('components/ui/QmsModal.vue', modal, 'utf8');
+const kpi = fs.readFileSync('components/ui/KpiCard.vue', 'utf8').length > 0 ? null : '';
+const kpiContent = '<template>\n  <div class="card">\n    <div class="flex items-center justify-between mb-3"><div class="w-9 h-9 rounded-xl flex items-center justify-center" :class="iconBg"><slot name="icon" /></div></div>\n    <div class="text-[26px] font-bold" :class="valueColor">{{ value }}</div>\n    <div class="text-[12.5px] text-slate-500 mt-1">{{ label }}</div>\n  </div>\n</template>\n<script setup lang="ts">\nconst props = defineProps<{ label: string; value: string; color?: string }>()\nconst colorMap = { blue:"text-blue-600", green:"text-emerald-600", orange:"text-amber-500", red:"text-red-500" }\nconst bgMap = { blue:"bg-blue-100", green:"bg-emerald-100", orange:"bg-amber-100", red:"bg-red-100" }\nconst valueColor = computed(() => colorMap[props.color ?? "blue"] ?? "text-blue-600")\nconst iconBg = computed(() => bgMap[props.color ?? "blue"] ?? "bg-blue-100")\n<\/script>';
+fs.mkdirSync('components/ui', {recursive:true});
+fs.writeFileSync('components/ui/KpiCard.vue', kpiContent, 'utf8');
+console.log('All fixed');

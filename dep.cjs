@@ -1,0 +1,4 @@
+﻿const fs = require('fs');
+const c = fs.readFileSync(process.env.USERPROFILE + '/Downloads/index.vue', 'utf8');
+fs.writeFileSync('pages/equipment/index.vue', c, 'utf8');
+console.log('Done:', c.split('\n').length, 'lines');
